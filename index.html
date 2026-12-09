@@ -2,38 +2,66 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Pull Up Studio — We Come To You.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Pull Up Studio — Mobile Recording Studio in Jacksonville, FL</title>
+<meta name="description" content="Pull Up Studio is a mobile recording studio in Jacksonville, FL. Pro audio and two-angle video recorded in your space. Flat pricing from $200, files in 48 hours." />
+<meta name="keywords" content="mobile recording studio Jacksonville, at-home recording, portable music studio, mobile podcast studio, Pull Up Studio" />
+<meta name="theme-color" content="#0A0A0A" />
+<link rel="canonical" href="https://walterstarks2003.github.io/pull-up-studio/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Pull Up Studio — We Come To You." />
+<meta property="og:description" content="Mobile recording studio in Jacksonville, FL. Pro audio + video in your space. Flat pricing, files in 48 hours." />
+<meta property="og:url" content="https://walterstarks2003.github.io/pull-up-studio/" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A0A0A'/%3E%3Ctext x='8' y='48' font-family='Arial Black,Arial' font-weight='900' font-size='40' fill='%23F4F1EB'%3EP%3C/text%3E%3Ccircle cx='48' cy='44' r='7' fill='%23E10600'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;0,6..96,900;1,6..96,400&family=JetBrains+Mono:wght@400;500;700&family=Inter+Tight:wght@300;400;500;700;900&family=Barlow+Condensed:ital,wght@0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;0,6..96,900;1,6..96,400&family=JetBrains+Mono:wght@400;500;700&family=Inter+Tight:wght@300;400;500;700&family=Barlow+Condensed:ital,wght@0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Pull Up Studio",
+  "description": "Mobile recording studio. Pro audio and video recorded at your location.",
+  "url": "https://walterstarks2003.github.io/pull-up-studio/",
+  "areaServed": { "@type": "City", "name": "Jacksonville, FL" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Jacksonville", "addressRegion": "FL", "addressCountry": "US" },
+  "priceRange": "$200–$375",
+  "sameAs": ["https://instagram.com/thewalterstarks"],
+  "makesOffer": [
+    { "@type": "Offer", "name": "The Session", "price": "200", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "The Drop", "price": "375", "priceCurrency": "USD" }
+  ]
+}
+</script>
 <style>
   :root {
     --red: #E10600;
     --red-deep: #B30000;
     --black: #0A0A0A;
     --off-black: #141414;
+    --panel: #1B1B1B;
     --cream: #F4F1EB;
     --white: #FFFFFF;
-    --gray: #8A8A8A;
-    --grain-opacity: 0.08;
+    --gray: #9A9A9A;
+    --line: rgba(244, 241, 235, 0.15);
+    --grain-opacity: 0.07;
+    --pad-x: clamp(1.25rem, 4vw, 3rem);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 
   body {
     background: var(--black);
     color: var(--cream);
-    font-family: 'Inter Tight', sans-serif;
-    font-weight: 400;
+    font-family: 'Inter Tight', system-ui, sans-serif;
     overflow-x: hidden;
     line-height: 1.5;
-    position: relative;
+    -webkit-font-smoothing: antialiased;
   }
 
-  /* Grain overlay — gives that filmic texture */
   body::before {
     content: '';
     position: fixed;
@@ -45,91 +73,132 @@
     mix-blend-mode: overlay;
   }
 
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+  .mono {
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .skip {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--red); color: var(--white); padding: 0.8rem 1rem; z-index: 300;
+  }
+  .skip:focus { left: 1rem; top: 1rem; }
+
   /* ===== NAV ===== */
   nav {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    padding: 1.5rem 3rem;
+    top: 0; left: 0; right: 0;
+    padding: 1.25rem var(--pad-x);
     display: flex;
     justify-content: space-between;
     align-items: center;
     z-index: 100;
-    mix-blend-mode: difference;
+    transition: background 0.3s, padding 0.3s, border-color 0.3s;
+    border-bottom: 1px solid transparent;
+  }
+  nav.scrolled {
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding-top: 0.85rem; padding-bottom: 0.85rem;
+    border-bottom-color: var(--line);
   }
 
   .logo {
     font-family: 'Bodoni Moda', serif;
     font-weight: 900;
-    font-size: 1.4rem;
+    font-size: 1.35rem;
     letter-spacing: 0.02em;
     color: var(--cream);
     text-transform: uppercase;
+    text-decoration: none;
   }
-
   .logo span { color: var(--red); }
 
   .nav-links {
     display: flex;
-    gap: 2.5rem;
+    gap: 2.25rem;
+    align-items: center;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
   }
-
-  .nav-links a {
-    color: var(--cream);
-    text-decoration: none;
-    transition: opacity 0.3s;
-  }
-
-  .nav-links a:hover { opacity: 0.6; }
-
-  .nav-book {
+  .nav-links a { color: var(--cream); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--red); }
+  .nav-links a.nav-book {
     background: var(--red);
-    color: var(--white) !important;
-    padding: 0.6rem 1.2rem;
-    mix-blend-mode: normal;
+    color: var(--white);
+    padding: 0.65rem 1.2rem;
   }
+  .nav-links a.nav-book:hover { background: var(--red-deep); color: var(--white); }
+
+  .menu-btn {
+    display: none;
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--cream);
+    width: 2.75rem; height: 2.75rem;
+    cursor: pointer;
+    position: relative;
+  }
+  .menu-btn span, .menu-btn span::before, .menu-btn span::after {
+    position: absolute; left: 50%; width: 1.1rem; height: 2px; background: currentColor;
+    transform: translateX(-50%); transition: transform 0.3s, opacity 0.3s; content: '';
+  }
+  .menu-btn span { top: 50%; margin-top: -1px; }
+  .menu-btn span::before { top: -6px; }
+  .menu-btn span::after { top: 6px; }
+  .menu-open .menu-btn span { background: transparent; }
+  .menu-open .menu-btn span::before { transform: translateX(-50%) translateY(6px) rotate(45deg); background: var(--cream); }
+  .menu-open .menu-btn span::after { transform: translateX(-50%) translateY(-6px) rotate(-45deg); background: var(--cream); }
 
   /* ===== HERO ===== */
   .hero {
     min-height: 100vh;
-    padding: 8rem 3rem 4rem;
+    min-height: 100svh;
+    padding: 8rem var(--pad-x) 3rem;
     position: relative;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     overflow: hidden;
   }
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -15vw; top: 10%;
+    width: 60vw; height: 60vw;
+    background: radial-gradient(circle, rgba(225, 6, 0, 0.22) 0%, rgba(225, 6, 0, 0) 65%);
+    pointer-events: none;
+  }
 
   .hero-marquee {
     position: absolute;
-    top: 50%;
-    left: -5%;
-    right: -5%;
+    top: 52%;
+    left: 0;
     transform: translateY(-50%) rotate(-3deg);
     white-space: nowrap;
     font-family: 'Bodoni Moda', serif;
     font-style: italic;
-    font-weight: 400;
     font-size: 18vw;
-    color: var(--off-black);
+    color: #161616;
     z-index: 0;
     pointer-events: none;
     letter-spacing: -0.02em;
     line-height: 0.9;
     user-select: none;
+    animation: drift 40s linear infinite;
   }
+  @keyframes drift { from { transform: translate(0, -50%) rotate(-3deg); } to { transform: translate(-50%, -50%) rotate(-3deg); } }
 
-  .hero-content {
-    position: relative;
-    z-index: 2;
-  }
+  .hero-content { position: relative; z-index: 2; }
 
-  .hero-eyebrow {
+  .eyebrow {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
     letter-spacing: 0.2em;
@@ -139,41 +208,42 @@
     display: flex;
     align-items: center;
     gap: 1rem;
-    animation: fadeUp 1s ease-out 0.2s both;
   }
+  .eyebrow::before { content: ''; width: 2rem; height: 1px; background: var(--red); flex-shrink: 0; }
+  .hero .eyebrow { animation: fadeUp 1s ease-out 0.2s both; }
 
-  .hero-eyebrow::before {
-    content: '';
-    width: 2rem;
-    height: 1px;
+  .live-dot {
+    width: 0.5rem; height: 0.5rem; border-radius: 50%;
     background: var(--red);
+    box-shadow: 0 0 0 0 rgba(225, 6, 0, 0.7);
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(225, 6, 0, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(225, 6, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(225, 6, 0, 0); }
   }
 
   .hero-title {
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 900;
-    font-size: clamp(4rem, 13vw, 13rem);
-    line-height: 0.88;
+    font-size: clamp(4.2rem, 13vw, 13rem);
+    line-height: 0.86;
     letter-spacing: -0.01em;
     text-transform: uppercase;
     margin-bottom: 2rem;
     animation: fadeUp 1.2s ease-out 0.4s both;
   }
-
-  .hero-title em {
-    font-style: italic;
-    font-weight: 700;
-    color: var(--red);
-  }
+  .hero-title em { font-style: italic; font-weight: 700; color: var(--red); }
 
   .hero-sub {
-    font-size: 1.15rem;
-    max-width: 32rem;
-    color: var(--cream);
-    opacity: 0.7;
-    margin-bottom: 3rem;
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    max-width: 34rem;
+    color: rgba(244, 241, 235, 0.78);
+    margin-bottom: 2.5rem;
     animation: fadeUp 1.2s ease-out 0.6s both;
   }
+  .hero-sub strong { color: var(--cream); font-weight: 500; }
 
   .hero-actions {
     display: flex;
@@ -186,7 +256,7 @@
   .btn-primary {
     background: var(--red);
     color: var(--white);
-    padding: 1.2rem 2.5rem;
+    padding: 1.15rem 2.3rem;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.85rem;
     letter-spacing: 0.15em;
@@ -195,35 +265,32 @@
     text-decoration: none;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.8rem;
-    transition: all 0.3s;
+    transition: background 0.3s, gap 0.3s;
     border: none;
     cursor: pointer;
   }
-
-  .btn-primary:hover {
-    background: var(--red-deep);
-    gap: 1.2rem;
-  }
+  .btn-primary:hover { background: var(--red-deep); gap: 1.2rem; }
 
   .btn-secondary {
     color: var(--cream);
-    padding: 1.2rem 0;
+    padding: 1.1rem 0;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.85rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
     text-decoration: none;
     border-bottom: 1px solid var(--cream);
-    transition: opacity 0.3s;
+    transition: color 0.3s, border-color 0.3s;
   }
-
-  .btn-secondary:hover { opacity: 0.6; }
+  .btn-secondary:hover { color: var(--red); border-color: var(--red); }
 
   .hero-meta {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(4, auto);
     justify-content: space-between;
-    align-items: flex-end;
+    gap: 2rem;
     position: relative;
     z-index: 2;
     font-family: 'JetBrains Mono', monospace;
@@ -232,220 +299,249 @@
     text-transform: uppercase;
     color: var(--gray);
     margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    animation: fadeUp 1.2s ease-out 1s both;
   }
-
-  .hero-meta-item span {
+  .hero-meta span {
     display: block;
     color: var(--cream);
-    font-size: 0.9rem;
-    margin-top: 0.3rem;
+    font-size: 0.95rem;
+    margin-top: 0.35rem;
     letter-spacing: 0.1em;
   }
 
-  /* ===== SECTION BASE ===== */
-  section {
-    padding: 8rem 3rem;
-    position: relative;
-  }
-
-  .section-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--red);
-    margin-bottom: 2rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .section-label::before {
-    content: '';
-    width: 2rem;
-    height: 1px;
+  /* ===== TICKER ===== */
+  .ticker {
     background: var(--red);
+    color: var(--white);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 0.9rem 0;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
   }
+  .ticker-track { display: inline-flex; animation: ticker 30s linear infinite; }
+  .ticker-track span { padding: 0 1.5rem; }
+  .ticker-track span::after { content: '✦'; margin-left: 3rem; font-style: normal; font-size: 1rem; vertical-align: middle; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ===== SECTION BASE ===== */
+  section { padding: clamp(5rem, 10vw, 8rem) var(--pad-x); position: relative; }
 
   .section-title {
     font-family: 'Bodoni Moda', serif;
     font-weight: 400;
     font-style: italic;
-    font-size: clamp(2.5rem, 6vw, 5rem);
-    line-height: 0.95;
+    font-size: clamp(2.4rem, 6vw, 5rem);
+    line-height: 0.98;
     letter-spacing: -0.02em;
-    margin-bottom: 3rem;
-    max-width: 50rem;
+    margin-bottom: 1.5rem;
+    max-width: 52rem;
   }
+  .section-title strong { font-style: normal; font-weight: 900; text-transform: uppercase; }
+  .section-lede { max-width: 38rem; color: rgba(244, 241, 235, 0.7); font-size: 1.05rem; }
 
-  .section-title strong {
-    font-style: normal;
+  /* ===== WHO ===== */
+  .who { background: var(--black); }
+  .who-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-top: 3.5rem;
+  }
+  .who-card {
+    background: var(--black);
+    padding: 2.25rem 1.75rem;
+    transition: background 0.3s;
+  }
+  .who-card:hover { background: var(--off-black); }
+  .who-icon { width: 2.25rem; height: 2.25rem; color: var(--red); margin-bottom: 1.5rem; }
+  .who-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
     font-weight: 900;
+    font-size: 1.75rem;
     text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 0.75rem;
   }
+  .who-card p { color: rgba(244, 241, 235, 0.65); font-size: 0.95rem; }
 
-  /* ===== THE EXPERIENCE SECTION ===== */
-  .experience {
-    background: var(--off-black);
-    border-top: 1px solid rgba(228, 6, 0, 0.15);
-  }
-
+  /* ===== EXPERIENCE ===== */
+  .experience { background: var(--off-black); border-top: 1px solid rgba(225, 6, 0, 0.2); }
   .experience-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 3rem;
-    margin-top: 4rem;
+    margin-top: 3.5rem;
   }
-
-  .exp-card {
-    padding: 2.5rem 0;
-    border-top: 1px solid rgba(244, 241, 235, 0.15);
-    position: relative;
-  }
-
+  .exp-card { padding: 2.5rem 0 0; border-top: 1px solid var(--line); }
   .exp-num {
     font-family: 'Bodoni Moda', serif;
     font-style: italic;
-    font-weight: 400;
     font-size: 4rem;
     color: var(--red);
     line-height: 1;
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
   }
-
   .exp-title {
     font-family: 'Bodoni Moda', serif;
     font-weight: 700;
     font-size: 1.6rem;
     text-transform: uppercase;
-    letter-spacing: 0.01em;
     margin-bottom: 1rem;
   }
+  .exp-body { color: rgba(244, 241, 235, 0.68); font-size: 0.98rem; line-height: 1.65; }
 
-  .exp-body {
-    color: var(--cream);
-    opacity: 0.65;
-    font-size: 0.95rem;
-    line-height: 1.6;
+  .kit {
+    margin-top: 4.5rem;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 3rem;
+    padding: 2.5rem;
+    background: var(--black);
+    border: 1px solid var(--line);
   }
+  .kit h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 2.4rem;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+  .kit h3 em { color: var(--red); }
+  .kit p { color: var(--gray); margin-top: 0.75rem; font-size: 0.95rem; }
+  .kit ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.25rem 2rem;
+    align-content: center;
+  }
+  .kit li {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--line);
+    display: flex; gap: 0.75rem;
+  }
+  .kit li::before { content: '■'; color: var(--red); font-size: 0.6rem; line-height: 1.6; }
+
+  /* ===== COMPARE ===== */
+  .compare { background: var(--cream); color: var(--black); }
+  .compare .eyebrow { color: var(--red-deep); }
+  .compare .eyebrow::before { background: var(--red-deep); }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 3rem;
+    border: 2px solid var(--black);
+  }
+  .compare-col { padding: 2.5rem; }
+  .compare-col + .compare-col { border-left: 2px solid var(--black); background: var(--black); color: var(--cream); }
+  .compare-col h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 2rem;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .compare-col + .compare-col h3 span { color: var(--red); }
+  .compare-col ul { list-style: none; }
+  .compare-col li {
+    padding: 0.9rem 0;
+    border-top: 1px solid rgba(10, 10, 10, 0.15);
+    display: flex; gap: 0.9rem;
+    font-size: 1rem;
+  }
+  .compare-col + .compare-col li { border-top-color: var(--line); }
+  .compare-col li::before { content: '✕'; font-family: 'JetBrains Mono', monospace; color: #888; }
+  .compare-col + .compare-col li::before { content: '✓'; color: var(--red); font-weight: 700; }
 
   /* ===== PRICING ===== */
-  .pricing {
-    background: var(--black);
-  }
-
+  .pricing { background: var(--black); }
   .tiers {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 2rem;
-    margin-top: 4rem;
+    margin-top: 3.5rem;
   }
-
   .tier {
     padding: 3rem 2.5rem;
     position: relative;
-    border: 1px solid rgba(244, 241, 235, 0.15);
+    border: 1px solid var(--line);
     background: var(--off-black);
-    transition: all 0.4s;
+    transition: border-color 0.4s, transform 0.4s;
+    display: flex; flex-direction: column;
   }
-
-  .tier:hover {
-    border-color: var(--red);
-    transform: translateY(-4px);
-  }
-
+  .tier:hover { border-color: var(--red); transform: translateY(-4px); }
   .tier-featured {
     background: linear-gradient(180deg, var(--red-deep) 0%, var(--red) 100%);
     border-color: var(--red);
     color: var(--white);
   }
-
   .tier-badge {
-    position: absolute;
-    top: 1.5rem;
-    right: 1.5rem;
+    align-self: flex-start;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.65rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     padding: 0.35rem 0.7rem;
     border: 1px solid currentColor;
-    opacity: 0.8;
+    margin-bottom: 1.5rem;
   }
-
+  .tier-featured .tier-badge { background: var(--white); color: var(--red); border-color: var(--white); }
   .tier-name {
     font-family: 'Bodoni Moda', serif;
     font-weight: 900;
     font-size: 2rem;
     text-transform: uppercase;
-    letter-spacing: -0.01em;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.4rem;
   }
-
   .tier-tagline {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    opacity: 0.7;
+    opacity: 0.75;
     margin-bottom: 2rem;
   }
-
-  .tier-price {
-    font-family: 'Bodoni Moda', serif;
-    font-weight: 900;
-    font-size: 4.5rem;
-    line-height: 1;
-    margin-bottom: 0.3rem;
-  }
-
-  .tier-price sup {
-    font-size: 1.5rem;
-    font-weight: 400;
-    vertical-align: top;
-    margin-right: 0.2rem;
-    opacity: 0.7;
-  }
-
+  .tier-price { font-family: 'Bodoni Moda', serif; font-weight: 900; font-size: 4.5rem; line-height: 1; }
+  .tier-price sup { font-size: 1.5rem; font-weight: 400; vertical-align: top; margin-right: 0.2rem; opacity: 0.75; }
   .tier-unit {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    opacity: 0.6;
-    margin-bottom: 2.5rem;
+    opacity: 0.7;
+    margin: 0.4rem 0 2rem;
     display: block;
   }
-
   .tier-features {
     list-style: none;
     margin-bottom: 2.5rem;
-    padding-top: 2rem;
+    padding-top: 1.5rem;
     border-top: 1px solid rgba(244, 241, 235, 0.2);
+    flex: 1;
   }
-
-  .tier-featured .tier-features { border-top-color: rgba(255,255,255,0.3); }
-
-  .tier-features li {
-    padding: 0.7rem 0;
-    font-size: 0.95rem;
-    display: flex;
-    gap: 0.8rem;
-    align-items: flex-start;
-  }
-
-  .tier-features li::before {
-    content: '→';
-    font-family: 'JetBrains Mono', monospace;
-    flex-shrink: 0;
-    margin-top: 0.1rem;
-  }
-
+  .tier-featured .tier-features { border-top-color: rgba(255, 255, 255, 0.35); }
+  .tier-features li { padding: 0.65rem 0; font-size: 0.98rem; display: flex; gap: 0.8rem; }
+  .tier-features li::before { content: '→'; font-family: 'JetBrains Mono', monospace; flex-shrink: 0; }
+  .tier-features li.up strong { font-weight: 700; }
   .tier-cta {
     width: 100%;
     padding: 1.1rem;
-    background: var(--white);
-    color: var(--black);
+    background: var(--red);
+    color: var(--white);
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.8rem;
     letter-spacing: 0.15em;
@@ -456,18 +552,30 @@
     text-align: center;
     border: none;
     cursor: pointer;
-    transition: all 0.3s;
+    transition: background 0.3s, color 0.3s;
   }
+  .tier-cta:hover { background: var(--red-deep); }
+  .tier-featured .tier-cta { background: var(--white); color: var(--black); }
+  .tier-featured .tier-cta:hover { background: var(--black); color: var(--white); }
 
-  .tier:not(.tier-featured) .tier-cta {
-    background: var(--red);
-    color: var(--white);
+  .addons { margin-top: 4rem; }
+  .addons h3 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 1.25rem;
   }
-
-  .tier-cta:hover {
-    transform: scale(0.98);
-    opacity: 0.92;
+  .addon-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .addon {
+    border: 1px solid var(--line);
+    padding: 1.5rem;
+    display: flex; flex-direction: column; gap: 0.4rem;
   }
+  .addon b { font-family: 'Barlow Condensed', sans-serif; font-size: 2rem; font-weight: 900; color: var(--red); line-height: 1; }
+  .addon span { font-weight: 500; }
+  .addon small { color: var(--gray); font-size: 0.85rem; }
 
   .pricing-note {
     margin-top: 3rem;
@@ -476,331 +584,458 @@
     letter-spacing: 0.1em;
     color: var(--gray);
     text-align: center;
+    line-height: 2;
   }
 
-  /* ===== PROOF / QUOTE ===== */
-  .proof {
-    background: var(--cream);
-    color: var(--black);
-    text-align: center;
-  }
-
-  .proof-quote {
+  /* ===== MANTRA ===== */
+  .mantra { background: var(--red); color: var(--white); text-align: center; overflow: hidden; }
+  .mantra p {
     font-family: 'Barlow Condensed', sans-serif;
     font-style: italic;
-    font-weight: 700;
-    font-size: clamp(1.8rem, 4vw, 3.2rem);
-    line-height: 1.2;
-    max-width: 56rem;
-    margin: 0 auto 3rem;
-    letter-spacing: -0.01em;
-    color: #111;
-  }
-
-  .proof-quote .quote-mark {
-    color: var(--red);
-    font-family: 'Bodoni Moda', serif;
     font-weight: 900;
-    font-style: normal;
-    display: block;
-    font-size: 4rem;
-    line-height: 0.5;
-    margin-bottom: 1.5rem;
-  }
-
-  .proof-attr {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
+    font-size: clamp(2.6rem, 8vw, 7.5rem);
+    line-height: 0.9;
     text-transform: uppercase;
-    color: var(--black);
-    opacity: 0.6;
+    letter-spacing: -0.01em;
   }
+  .mantra p span { color: var(--black); }
+  .mantra small { display: block; margin-top: 2rem; opacity: 0.85; }
 
   /* ===== FAQ ===== */
   .faq { background: var(--off-black); }
-
-  .faq-list {
-    margin-top: 4rem;
-    max-width: 60rem;
-  }
-
-  .faq-item {
-    border-top: 1px solid rgba(244, 241, 235, 0.15);
-    padding: 2rem 0;
+  .faq-layout { display: grid; grid-template-columns: 1fr 1.6fr; gap: 4rem; align-items: start; }
+  .faq-list { max-width: 60rem; }
+  .faq-item { border-top: 1px solid var(--line); }
+  .faq-item:last-child { border-bottom: 1px solid var(--line); }
+  .faq-item summary {
+    list-style: none;
     cursor: pointer;
-  }
-
-  .faq-item:last-child { border-bottom: 1px solid rgba(244, 241, 235, 0.15); }
-
-  .faq-q {
+    padding: 1.6rem 0;
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: 2rem;
-  }
-
-  .faq-q-text {
     font-family: 'Bodoni Moda', serif;
-    font-size: 1.4rem;
-    font-weight: 400;
-    letter-spacing: -0.01em;
+    font-size: 1.35rem;
   }
-
-  .faq-toggle {
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: '+';
     font-family: 'JetBrains Mono', monospace;
     color: var(--red);
-    font-size: 1.2rem;
+    font-size: 1.3rem;
+    transition: transform 0.3s;
     flex-shrink: 0;
-    transition: transform 0.4s;
   }
+  .faq-item[open] summary::after { transform: rotate(45deg); }
+  .faq-item summary:hover { color: var(--white); }
+  .faq-a { color: rgba(244, 241, 235, 0.72); line-height: 1.7; padding: 0 2.5rem 1.8rem 0; }
 
-  .faq-item.open .faq-toggle { transform: rotate(45deg); }
-
-  .faq-a {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.5s ease, margin-top 0.5s ease;
-    color: var(--cream);
-    opacity: 0.7;
-    line-height: 1.65;
-  }
-
-  .faq-item.open .faq-a {
-    max-height: 400px;
-    margin-top: 1.5rem;
-  }
-
-  /* ===== BOOKING CTA ===== */
-  .booking {
-    background: var(--red);
-    color: var(--white);
-    padding: 8rem 3rem;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-
+  /* ===== BOOKING ===== */
+  .booking { background: var(--black); border-top: 1px solid rgba(225, 6, 0, 0.25); overflow: hidden; }
   .booking::before {
     content: 'BOOK BOOK BOOK';
     position: absolute;
-    top: 50%;
+    top: 3rem;
     left: 50%;
-    transform: translate(-50%, -50%) rotate(-5deg);
+    transform: translateX(-50%) rotate(-4deg);
     font-family: 'Bodoni Moda', serif;
     font-style: italic;
     font-size: 15vw;
-    opacity: 0.08;
+    color: #151515;
     white-space: nowrap;
     line-height: 1;
-    letter-spacing: -0.02em;
     font-weight: 900;
+    pointer-events: none;
   }
-
-  .booking-content { position: relative; z-index: 2; }
-
+  .booking-inner { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1.35fr; gap: 4rem; align-items: start; }
   .booking-title {
     font-family: 'Bodoni Moda', serif;
     font-weight: 900;
-    font-size: clamp(2.5rem, 7vw, 6rem);
+    font-size: clamp(2.6rem, 6vw, 5.5rem);
     line-height: 0.95;
     letter-spacing: -0.02em;
     text-transform: uppercase;
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
   }
-
-  .booking-title em {
-    font-style: italic;
-    font-weight: 400;
+  .booking-title em { font-style: italic; font-weight: 400; color: var(--red); }
+  .booking-steps { list-style: none; margin-top: 2.5rem; counter-reset: s; }
+  .booking-steps li {
+    counter-increment: s;
+    display: flex; gap: 1rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--line);
+    color: rgba(244, 241, 235, 0.75);
   }
-
-  .booking-sub {
-    font-size: 1.1rem;
-    max-width: 35rem;
-    margin: 0 auto 3rem;
-    opacity: 0.9;
-  }
-
-  .btn-big {
-    background: var(--black);
-    color: var(--white);
-    padding: 1.5rem 3.5rem;
+  .booking-steps li::before {
+    content: '0' counter(s);
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.9rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    font-weight: 700;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 1rem;
-    transition: all 0.3s;
+    color: var(--red);
+    font-size: 0.8rem;
+    padding-top: 0.15rem;
   }
 
-  .btn-big:hover {
-    background: var(--white);
-    color: var(--red);
-    gap: 1.5rem;
+  .form {
+    background: var(--off-black);
+    border: 1px solid var(--line);
+    padding: clamp(1.5rem, 3vw, 2.5rem);
   }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .field { margin-bottom: 1.15rem; display: flex; flex-direction: column; gap: 0.45rem; }
+  .field label, .field legend {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+  .field label i { color: var(--red); font-style: normal; }
+  .field input, .field select, .field textarea {
+    background: var(--black);
+    border: 1px solid var(--line);
+    color: var(--cream);
+    font: inherit;
+    font-size: 1rem;
+    padding: 0.85rem 0.9rem;
+    border-radius: 0;
+    width: 100%;
+    transition: border-color 0.2s;
+    color-scheme: dark;
+  }
+  .field textarea { min-height: 5.5rem; resize: vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--red); }
+  .field input:user-invalid, .field select:user-invalid { border-color: #ff6b6b; }
+  fieldset.field { border: none; }
+
+  .pkg-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .pkg-choice label, .field .chk {
+    border: 1px solid var(--line);
+    padding: 0.9rem 1rem;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 0.75rem;
+    transition: border-color 0.2s, background 0.2s;
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--cream);
+  }
+  .pkg-choice label b { font-weight: 700; }
+  .pkg-choice label small { color: var(--gray); margin-left: auto; font-family: 'JetBrains Mono', monospace; }
+  .pkg-choice input, .chk input { accent-color: var(--red); width: 1.05rem; height: 1.05rem; flex-shrink: 0; }
+  .pkg-choice label:has(input:checked), .field .chk:has(input:checked) { border-color: var(--red); background: rgba(225, 6, 0, 0.08); }
+  .chk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .chk small { margin-left: auto; color: var(--gray); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; }
+
+  .estimate {
+    margin: 1.5rem 0;
+    padding: 1.25rem;
+    background: var(--black);
+    border: 1px dashed rgba(225, 6, 0, 0.5);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+  .estimate-row { display: flex; justify-content: space-between; padding: 0.25rem 0; color: var(--gray); }
+  .estimate-row.total { color: var(--cream); font-size: 1.05rem; font-weight: 700; border-top: 1px solid var(--line); margin-top: 0.5rem; padding-top: 0.75rem; }
+  .estimate-row.deposit { color: var(--red); }
+
+  .form .btn-primary { width: 100%; }
+  .form-help { margin-top: 1rem; font-size: 0.82rem; color: var(--gray); text-align: center; }
+  .form-error { color: #ff6b6b; font-size: 0.9rem; margin-bottom: 1rem; display: none; }
+  .form-error.show { display: block; }
+
+  .sent { display: none; }
+  .sent.show { display: block; }
+  .sent h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 2.2rem; text-transform: uppercase; line-height: 1; margin-bottom: 0.75rem; }
+  .sent h3 em { color: var(--red); }
+  .sent > p { color: rgba(244, 241, 235, 0.75); margin-bottom: 1.25rem; }
+  .sent pre {
+    white-space: pre-wrap;
+    background: var(--black);
+    border: 1px solid var(--line);
+    padding: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--cream);
+    max-height: 16rem;
+    overflow: auto;
+    margin-bottom: 1.25rem;
+  }
+  .send-btns { display: grid; gap: 0.75rem; }
+  .send-btns .btn-primary { text-align: center; }
+  .btn-ghost {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--cream);
+    padding: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--red); color: var(--red); }
+  .copied { color: var(--red); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; text-align: center; min-height: 1.2em; margin-top: 0.5rem; }
 
   /* ===== FOOTER ===== */
-  footer {
-    background: var(--black);
-    padding: 4rem 3rem 2rem;
-    border-top: 1px solid rgba(244, 241, 235, 0.1);
-  }
-
-  .footer-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 3rem;
-    flex-wrap: wrap;
-    gap: 3rem;
-  }
-
+  footer { background: var(--black); padding: 4rem var(--pad-x) 2rem; border-top: 1px solid var(--line); }
+  .footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 3rem; flex-wrap: wrap; gap: 3rem; }
   .footer-word {
     font-family: 'Bodoni Moda', serif;
     font-style: italic;
-    font-weight: 400;
     font-size: clamp(3rem, 10vw, 10rem);
     line-height: 0.9;
     letter-spacing: -0.03em;
-    color: var(--cream);
   }
-
-  .footer-word strong {
-    font-style: normal;
-    font-weight: 900;
-    color: var(--red);
-    text-transform: uppercase;
-  }
-
+  .footer-word strong { font-style: normal; font-weight: 900; color: var(--red); text-transform: uppercase; }
   .footer-links {
-    display: flex;
-    flex-direction: column;
-    gap: 0.8rem;
+    display: flex; flex-direction: column; gap: 0.8rem;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.8rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
   }
-
-  .footer-links a {
-    color: var(--cream);
-    text-decoration: none;
-    opacity: 0.7;
-    transition: opacity 0.3s;
-  }
-
+  .footer-links a { text-decoration: none; opacity: 0.7; transition: opacity 0.3s, color 0.3s; }
   .footer-links a:hover { opacity: 1; color: var(--red); }
-
   .footer-bottom {
-    display: flex;
-    justify-content: space-between;
-    padding-top: 2rem;
-    border-top: 1px solid rgba(244, 241, 235, 0.1);
+    display: flex; justify-content: space-between;
+    padding-top: 2rem; border-top: 1px solid var(--line);
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--gray);
-    flex-wrap: wrap;
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gray); flex-wrap: wrap; gap: 1rem;
+  }
+
+  /* ===== MOBILE STICKY BOOK BAR ===== */
+  .mobile-bar {
+    display: none;
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 90;
+    padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+    background: rgba(10, 10, 10, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line);
+    transform: translateY(110%);
+    transition: transform 0.35s ease;
+    align-items: center;
     gap: 1rem;
   }
+  .mobile-bar.show { transform: translateY(0); }
+  .mobile-bar .mb-price { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray); line-height: 1.3; }
+  .mobile-bar .mb-price b { display: block; color: var(--cream); font-size: 1rem; }
+  .mobile-bar .btn-primary { flex: 1; padding: 0.95rem 1rem; }
 
   /* ===== ANIMATIONS ===== */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { opacity: 0; transform: translateY(40px); transition: opacity 0.9s ease-out, transform 0.9s ease-out; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
 
-  .fade-in {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: all 1s ease-out;
-  }
-
-  .fade-in.visible {
-    opacity: 1;
-    transform: translateY(0);
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .fade-in { opacity: 1; transform: none; }
+    html { scroll-behavior: auto; }
   }
 
   /* ===== RESPONSIVE ===== */
+  @media (max-width: 1024px) {
+    .who-grid { grid-template-columns: 1fr 1fr; }
+    .addon-grid { grid-template-columns: 1fr 1fr; }
+    .booking-inner, .faq-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+
   @media (max-width: 768px) {
-    nav { padding: 1rem 1.5rem; }
-    .nav-links { gap: 1.2rem; font-size: 0.65rem; }
-    .nav-links a:not(.nav-book) { display: none; }
-    section, .hero, .booking { padding: 5rem 1.5rem; }
+    .menu-btn { display: block; }
+    .nav-links {
+      position: fixed;
+      inset: 0;
+      background: var(--black);
+      flex-direction: column;
+      justify-content: center;
+      gap: 2rem;
+      font-size: 1.1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      z-index: -1;
+    }
+    .menu-open .nav-links { opacity: 1; pointer-events: auto; }
+    .menu-open { background: var(--black) !important; }
+    .menu-open .nav-links a.nav-book { padding: 1rem 2.5rem; }
+
     .hero { padding-top: 7rem; }
-    .experience-grid { grid-template-columns: 1fr; gap: 1rem; }
-    .tiers { grid-template-columns: 1fr; }
-    .hero-meta { flex-direction: column; gap: 2rem; align-items: flex-start; }
-    .footer-top { flex-direction: column; }
-    .footer-bottom { flex-direction: column; }
-    .hero-marquee { font-size: 30vw; }
+    .hero-meta { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .hero-marquee { font-size: 32vw; }
+    .experience-grid, .tiers, .compare-grid, .kit, .kit ul { grid-template-columns: 1fr; }
+    .experience-grid { gap: 1rem; }
+    .kit { gap: 1.5rem; padding: 1.75rem; }
+    .compare-col + .compare-col { border-left: none; border-top: 2px solid var(--black); }
+    .compare-col { padding: 1.75rem; }
+    .tier { padding: 2.25rem 1.5rem; }
+    .form-row, .chk-grid { grid-template-columns: 1fr; }
+    .footer-top, .footer-bottom { flex-direction: column; }
+    .mobile-bar { display: flex; }
+    footer { padding-bottom: 6rem; }
+    .faq-item summary { font-size: 1.15rem; }
+    .faq-a { padding-right: 0; }
+  }
+
+  @media (max-width: 480px) {
+    .who-grid, .addon-grid { grid-template-columns: 1fr; }
+    .pkg-choice { grid-template-columns: 1fr; }
+    .ticker { font-size: 1.2rem; }
   }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <!-- NAV -->
-<nav>
-  <div class="logo">Pull Up<span>.</span> Studio</div>
-  <div class="nav-links">
-    <a href="#experience">Experience</a>
+<nav id="nav" aria-label="Main">
+  <a href="#top" class="logo" aria-label="Pull Up Studio home">Pull Up<span>.</span> Studio</a>
+  <div class="nav-links" id="nav-links">
+    <a href="#who">Who It's For</a>
+    <a href="#experience">How It Works</a>
     <a href="#pricing">Pricing</a>
     <a href="#faq">FAQ</a>
     <a href="#book" class="nav-book">Book</a>
   </div>
+  <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
 </nav>
 
+<main id="main">
+
 <!-- HERO -->
-<section class="hero">
-  <div class="hero-marquee">Pull&nbsp;Up.</div>
+<section class="hero" id="top">
+  <div class="hero-marquee" aria-hidden="true">Pull&nbsp;Up.&nbsp;Pull&nbsp;Up.&nbsp;Pull&nbsp;Up.&nbsp;Pull&nbsp;Up.&nbsp;</div>
   <div class="hero-content">
-    <div class="hero-eyebrow">Mobile Recording Studio · Jacksonville, FL</div>
+    <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Mobile Recording Studio · Jacksonville, FL</div>
     <h1 class="hero-title">We Come<br/><em>To You.</em></h1>
-    <p class="hero-sub">A mobile studio experience. Pro audio, cinematic visuals, all in your space. You bring the idea — we bring everything else.</p>
+    <p class="hero-sub">Pro audio and two-angle video, recorded <strong>in your space</strong>. You bring the idea. We bring the studio, set up in 15 minutes, and hand you files in 48 hours.</p>
     <div class="hero-actions">
-      <a href="#book" class="btn-primary">Book a Session <span>→</span></a>
+      <a href="#book" class="btn-primary">Book a Session <span aria-hidden="true">→</span></a>
       <a href="#pricing" class="btn-secondary">See Pricing</a>
     </div>
   </div>
   <div class="hero-meta">
-    <div class="hero-meta-item">Based In<span>Jacksonville, FL</span></div>
-    <div class="hero-meta-item">Travel Radius<span>20 Mile Free</span></div>
-    <div class="hero-meta-item">Turnaround<span>48 Hours</span></div>
+    <div>Starting At<span>$200 Flat</span></div>
+    <div>Free Travel<span>20 Miles</span></div>
+    <div>Setup<span>15 Minutes</span></div>
+    <div>Turnaround<span>48 Hours</span></div>
   </div>
 </section>
 
-<!-- EXPERIENCE / HOW IT WORKS -->
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Vocals</span><span>Podcasts</span><span>Voiceovers</span><span>Social Clips</span><span>BTS Reels</span><span>Mix &amp; Master</span><span>Freestyles</span><span>Content Days</span>
+    <span>Vocals</span><span>Podcasts</span><span>Voiceovers</span><span>Social Clips</span><span>BTS Reels</span><span>Mix &amp; Master</span><span>Freestyles</span><span>Content Days</span>
+  </div>
+</div>
+
+<!-- WHO -->
+<section class="who" id="who">
+  <div class="eyebrow">Who It's For</div>
+  <h2 class="section-title">If you make it, <strong>we record it.</strong></h2>
+  <p class="section-lede">No booking a room across town. No clock-watching. The studio shows up wherever you're most comfortable creating.</p>
+
+  <div class="who-grid">
+    <div class="who-card fade-in">
+      <svg class="who-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg>
+      <h3>Artists</h3>
+      <p>Rappers, singers, poets. Lay down vocals on your beat and leave with a clip to promote the drop.</p>
+    </div>
+    <div class="who-card fade-in">
+      <svg class="who-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M10 20c0-3 3-5 6-5s6 2 6 5"/></svg>
+      <h3>Podcasters</h3>
+      <p>Two-angle video and clean multi-voice audio, ready for YouTube, Spotify and short-form cut-downs.</p>
+    </div>
+    <div class="who-card fade-in">
+      <svg class="who-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>
+      <h3>Creators</h3>
+      <p>Reels, TikToks, voiceovers. Batch a week of content in one session with pro sound and light.</p>
+    </div>
+    <div class="who-card fade-in">
+      <svg class="who-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M9 21v-6h6v6"/></svg>
+      <h3>Brands &amp; Events</h3>
+      <p>Barbershops, gyms, clothing brands, campus events. Promo content and pop-up booths. Ask for a quote.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
 <section class="experience" id="experience">
-  <div class="section-label">The Experience</div>
+  <div class="eyebrow">How It Works</div>
   <h2 class="section-title">Three steps. <strong>One session.</strong> <em>Zero excuses.</em></h2>
 
   <div class="experience-grid">
     <div class="exp-card fade-in">
       <div class="exp-num">01</div>
       <h3 class="exp-title">Book It</h3>
-      <p class="exp-body">Lock your date, pick your tier, drop a deposit. We confirm the address, the vibe, and what you're trying to make.</p>
+      <p class="exp-body">Send a request below, pick your package, and drop a 50% deposit. We confirm the address, the vibe, and what you're trying to make.</p>
     </div>
     <div class="exp-card fade-in">
       <div class="exp-num">02</div>
       <h3 class="exp-title">We Pull Up</h3>
-      <p class="exp-body">Full kit rolls in. Mic, interface, monitors, two-angle camera setup. Setup takes 15 minutes. You stay in your space — no studio anxiety, no schlepping gear.</p>
+      <p class="exp-body">The full kit rolls in: mic, interface, headphones, cameras, lighting. Setup takes 15 minutes. You stay in your space. No studio anxiety, no hauling gear.</p>
     </div>
     <div class="exp-card fade-in">
       <div class="exp-num">03</div>
       <h3 class="exp-title">Walk Away With Heat</h3>
-      <p class="exp-body">Two hours of recording. Audio delivered clean. One cut-up social clip ready to post. Delivered within 48 hours.</p>
+      <p class="exp-body">Two hours of recording. Clean audio, video footage, and a social clip ready to post, all delivered within 48 hours.</p>
+    </div>
+  </div>
+
+  <div class="kit fade-in">
+    <div>
+      <h3>What's in <em>the bag</em></h3>
+      <p>Everything a studio has, packed to fit any room with a door.</p>
+    </div>
+    <ul>
+      <li>Studio vocal mic</li>
+      <li>Pro audio interface</li>
+      <li>Closed-back headphones</li>
+      <li>Laptop + DAW</li>
+      <li>Two-angle camera setup</li>
+      <li>Portable lighting</li>
+      <li>Pop filter + stands</li>
+      <li>Sound blankets</li>
+    </ul>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="compare">
+  <div class="eyebrow">Why Mobile</div>
+  <h2 class="section-title">Same sound. <strong>None of the hassle.</strong></h2>
+  <div class="compare-grid">
+    <div class="compare-col fade-in">
+      <h3>Traditional Studio</h3>
+      <ul>
+        <li>Drive across town, find parking</li>
+        <li>Hourly rate with the clock running</li>
+        <li>Audio only. Video costs extra, somewhere else</li>
+        <li>Unfamiliar room, other people around</li>
+      </ul>
+    </div>
+    <div class="compare-col fade-in">
+      <h3>Pull <span>Up.</span></h3>
+      <ul>
+        <li>We come to your home, dorm, office or Airbnb</li>
+        <li>One flat price, no hourly math</li>
+        <li>Audio + video + an edited social clip</li>
+        <li>Your space, your people, your vibe</li>
+      </ul>
     </div>
   </div>
 </section>
 
 <!-- PRICING -->
 <section class="pricing" id="pricing">
-  <div class="section-label">Pricing</div>
+  <div class="eyebrow">Pricing</div>
   <h2 class="section-title"><strong>Two tiers.</strong> Both <em>all-in.</em> No hourly math.</h2>
 
   <div class="tiers">
@@ -814,132 +1049,408 @@
         <li>Two-hour recording session in your space</li>
         <li>Pro audio, raw + lightly mixed</li>
         <li>Two-angle video capture</li>
-        <li>One 60-second social clip, edited</li>
+        <li>One 60-second vertical social clip, edited</li>
         <li>All files delivered within 48 hours</li>
       </ul>
-      <a href="#book" class="tier-cta">Book The Session →</a>
+      <a href="#book" class="tier-cta" data-pkg="session">Book The Session →</a>
     </div>
 
     <div class="tier tier-featured fade-in">
-      <div class="tier-badge">Full Drop</div>
+      <div class="tier-badge">Most Complete</div>
       <h3 class="tier-name">The Drop</h3>
       <p class="tier-tagline">Session + Release Package</p>
       <div class="tier-price"><sup>$</sup>375</div>
       <span class="tier-unit">Flat · 2 Hours + Post</span>
       <ul class="tier-features">
         <li>Everything in The Session</li>
-        <li>Full mix &amp; master on your lead track</li>
-        <li>Three social-ready clips (not one)</li>
+        <li class="up"><span><strong>Full mix &amp; master</strong> on your lead track</span></li>
+        <li class="up"><span><strong>Three</strong> social-ready clips (not one)</span></li>
         <li>Dedicated BTS reel for your feed</li>
-        <li>Priority 24-hour turnaround</li>
+        <li class="up"><span><strong>Priority 24-hour</strong> turnaround</span></li>
       </ul>
-      <a href="#book" class="tier-cta">Book The Drop →</a>
+      <a href="#book" class="tier-cta" data-pkg="drop">Book The Drop →</a>
     </div>
   </div>
 
-  <p class="pricing-note">50% deposit at booking · Travel beyond 20 miles: +$1/mile · Jacksonville &amp; surrounding areas</p>
+  <div class="addons fade-in">
+    <h3>Add-ons · stack them on any session</h3>
+    <div class="addon-grid">
+      <div class="addon"><b>+$25</b><span>Extra social clip</span><small>Another vertical cut, edited and ready to post.</small></div>
+      <div class="addon"><b>+$25</b><span>BTS TikTok</span><small>Behind-the-scenes reel of your session.</small></div>
+      <div class="addon"><b>+$75</b><span>Mix &amp; master</span><small>Per additional song, full mix with revisions.</small></div>
+      <div class="addon"><b>Quote</b><span>Events &amp; content days</span><small>Pop-ups, podcast series, brand shoots.</small></div>
+    </div>
+  </div>
+
+  <p class="pricing-note">50% deposit at booking · Cash App, Zelle or card · Free travel within 20 miles of Jacksonville · Beyond that +$1/mile</p>
 </section>
 
-<!-- PROOF -->
-<section class="proof">
-  <p class="proof-quote">
-    <span class="quote-mark">"</span>
-    The studio came to my living room. Two hours later I had a song and a clip I could actually post. No driving, no awkward studio vibe — just work.
-  </p>
-  <p class="proof-attr">— A Client · Jacksonville</p>
+<!-- MANTRA -->
+<section class="mantra" aria-label="Our motto">
+  <p class="fade-in">We don't wait<br/>for the studio.<br/><span>We Pull Up.</span></p>
+  <small class="mono">Your story · Your sound · On your turf</small>
 </section>
 
 <!-- FAQ -->
 <section class="faq" id="faq">
-  <div class="section-label">Common Questions</div>
-  <h2 class="section-title">Answers <em>before you ask.</em></h2>
-
-  <div class="faq-list">
-    <div class="faq-item">
-      <div class="faq-q">
-        <span class="faq-q-text">What do I need at my location?</span>
-        <span class="faq-toggle">+</span>
-      </div>
-      <div class="faq-a">A room with a door that closes. Ideally not too echoey — a bedroom, a living room with soft furniture, or a small office works perfectly. We bring everything else: mic, interface, laptop, cameras, lighting. You don't need to treat the space.</div>
+  <div class="faq-layout">
+    <div>
+      <div class="eyebrow">Common Questions</div>
+      <h2 class="section-title">Answers <em>before you ask.</em></h2>
+      <p class="section-lede">Something else on your mind? Send it in the booking notes or DM us on Instagram.</p>
     </div>
-    <div class="faq-item">
-      <div class="faq-q">
-        <span class="faq-q-text">How far will you travel?</span>
-        <span class="faq-toggle">+</span>
-      </div>
-      <div class="faq-a">20-mile radius from Jacksonville is free. Beyond that, it's $1 per additional mile, calculated one way. You'll see the exact travel fee at booking before you pay.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">
-        <span class="faq-q-text">Can I use my own beat?</span>
-        <span class="faq-toggle">+</span>
-      </div>
-      <div class="faq-a">Yes. Send it over before the session.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">
-        <span class="faq-q-text">What does the social clip look like?</span>
-        <span class="faq-toggle">+</span>
-      </div>
-      <div class="faq-a">One 60-second vertical clip, cut from your session. Includes basic edits, a music bed from your recording, and Pull Up Studio branding. Vertical format, ready to post straight to IG Reels or TikTok. Want more clips or custom treatment? That's The Drop.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">
-        <span class="faq-q-text">How do I pay?</span>
-        <span class="faq-toggle">+</span>
-      </div>
-      <div class="faq-a">50% deposit at booking (Cash App, Zelle, or card), balance due day of session. Deposits are non-refundable within 48 hours of your session, but fully transferable if you need to reschedule.</div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>What do I need at my location?</summary>
+        <div class="faq-a">A room with a door that closes. Ideally not too echoey: a bedroom, a living room with soft furniture, or a small office works perfectly. We bring everything else: mic, interface, laptop, cameras, lighting. You don't need to treat the space.</div>
+      </details>
+      <details class="faq-item">
+        <summary>How far will you travel?</summary>
+        <div class="faq-a">Anywhere within 20 miles of Jacksonville is free. Beyond that it's $1 per additional mile, one way. Put your area in the booking form and we'll confirm the exact travel fee before you pay anything.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Can I use my own beat?</summary>
+        <div class="faq-a">Yes. Send it over before the session (WAV or high-quality MP3) so it's loaded and ready when we pull up.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Do you only do music?</summary>
+        <div class="faq-a">No. Podcasts, voiceovers, interviews, freestyles, and short-form content days all work. If it needs a mic or a camera, we can record it. Mention what you're making in the booking form.</div>
+      </details>
+      <details class="faq-item">
+        <summary>What does the social clip look like?</summary>
+        <div class="faq-a">A 60-second vertical clip cut from your session, with basic edits and audio from your recording. Ready to post straight to IG Reels or TikTok. Want more clips or a BTS reel? That's The Drop, or add extra clips for $25 each.</div>
+      </details>
+      <details class="faq-item">
+        <summary>How do I pay?</summary>
+        <div class="faq-a">50% deposit to lock your date (Cash App, Zelle, or card), balance due the day of the session. Deposits are non-refundable within 48 hours of your session, but fully transferable if you need to reschedule.</div>
+      </details>
+      <details class="faq-item">
+        <summary>How do I get my files?</summary>
+        <div class="faq-a">Through a private download link, within 48 hours (24 hours on The Drop). You get the audio and the video files from your session.</div>
+      </details>
     </div>
   </div>
 </section>
 
-<!-- BOOKING CTA -->
+<!-- BOOKING -->
 <section class="booking" id="book">
-  <div class="booking-content">
-    <h2 class="booking-title">Ready To <em>Pull Up?</em></h2>
-    <p class="booking-sub">Book a session, drop your deposit, and we'll confirm the details. Most sessions booked within 48 hours.</p>
-    <a href="#" class="btn-big" onclick="alert('Connect your Calendly link here'); return false;">
-      Reserve Your Date <span>→</span>
-    </a>
+  <div class="booking-inner">
+    <div>
+      <div class="eyebrow">Book a Session</div>
+      <h2 class="booking-title">Ready To <em>Pull Up?</em></h2>
+      <p class="section-lede">Fill this out in under a minute. You'll see your price up front, then send the request straight to us.</p>
+      <ol class="booking-steps">
+        <li>Send your request with your date and location</li>
+        <li>We confirm availability and travel, usually within a few hours</li>
+        <li>Drop your 50% deposit to lock the date</li>
+        <li>We pull up. You make heat.</li>
+      </ol>
+    </div>
+
+    <div class="form" id="form-wrap">
+      <form id="book-form" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="f-name">Name <i>*</i></label>
+            <input id="f-name" name="name" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="f-contact">Phone or IG handle <i>*</i></label>
+            <input id="f-contact" name="contact" autocomplete="tel" placeholder="(904) 555-0123 or @you" required />
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend>Package <i style="color:var(--red);font-style:normal">*</i></legend>
+          <div class="pkg-choice">
+            <label><input type="radio" name="pkg" value="session" checked /> <b>The Session</b> <small>$200</small></label>
+            <label><input type="radio" name="pkg" value="drop" /> <b>The Drop</b> <small>$375</small></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Add-ons</legend>
+          <div class="chk-grid">
+            <label class="chk"><input type="checkbox" name="addon" value="clip" /> Extra social clip <small>+$25</small></label>
+            <label class="chk"><input type="checkbox" name="addon" value="bts" /> BTS TikTok <small>+$25</small></label>
+            <label class="chk"><input type="checkbox" name="addon" value="mix" /> Extra mix &amp; master <small>+$75</small></label>
+          </div>
+        </fieldset>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="f-date">Preferred date <i>*</i></label>
+            <input id="f-date" name="date" type="date" required />
+          </div>
+          <div class="field">
+            <label for="f-time">Time of day</label>
+            <select id="f-time" name="time">
+              <option>Flexible</option>
+              <option>Morning</option>
+              <option>Afternoon</option>
+              <option>Evening</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="f-area">Area / neighborhood <i>*</i></label>
+            <input id="f-area" name="area" placeholder="e.g. Southside, Jax Beach" required />
+          </div>
+          <div class="field">
+            <label for="f-miles">Miles from Jacksonville</label>
+            <input id="f-miles" name="miles" type="number" min="0" max="500" inputmode="numeric" placeholder="Leave blank if unsure" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-what">What are you making?</label>
+          <textarea id="f-what" name="what" placeholder="Single, podcast episode, content day… anything we should know"></textarea>
+        </div>
+
+        <div class="estimate" aria-live="polite">
+          <div class="estimate-row"><span id="e-pkg">The Session</span><span id="e-pkg-p">$200</span></div>
+          <div class="estimate-row" id="e-addons-row" hidden><span>Add-ons</span><span id="e-addons">$0</span></div>
+          <div class="estimate-row"><span>Travel</span><span id="e-travel">Free</span></div>
+          <div class="estimate-row total"><span>Estimated total</span><span id="e-total">$200</span></div>
+          <div class="estimate-row deposit"><span>Deposit to lock date (50%)</span><span id="e-dep">$100</span></div>
+        </div>
+
+        <p class="form-error" id="form-error" role="alert">Fill in the fields marked * so we can confirm your session.</p>
+        <button type="submit" class="btn-primary">Send Booking Request <span aria-hidden="true">→</span></button>
+        <p class="form-help">No payment yet. We confirm availability first.</p>
+      </form>
+
+      <div class="sent" id="sent" tabindex="-1">
+        <h3>Almost <em>locked in.</em></h3>
+        <p>Your request is ready. Send it to us using one of the options below and we'll confirm your date.</p>
+        <pre id="sent-msg"></pre>
+        <div class="send-btns" id="send-btns"></div>
+        <p class="copied" id="copied" aria-live="polite"></p>
+        <button type="button" class="btn-ghost" id="edit-btn" style="margin-top:0.75rem;width:100%">← Edit request</button>
+      </div>
+    </div>
   </div>
 </section>
+
+</main>
 
 <!-- FOOTER -->
 <footer>
   <div class="footer-top">
     <div class="footer-word">Pull <strong>Up.</strong></div>
     <div class="footer-links">
-      <a href="#experience">Experience</a>
+      <a href="#who">Who It's For</a>
+      <a href="#experience">How It Works</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
       <a href="#book">Book a Session</a>
-      <a href="https://instagram.com/thewalterstarks" target="_blank">Instagram</a>
+      <a href="https://instagram.com/thewalterstarks" target="_blank" rel="noopener">Instagram ↗</a>
     </div>
   </div>
   <div class="footer-bottom">
-    <div>© 2026 Pull Up Studio · Jacksonville, FL</div>
+    <div>© <span id="yr">2026</span> Pull Up Studio · Jacksonville, FL</div>
     <div>Mobile Recording · Audio + Video · All-in</div>
   </div>
 </footer>
 
+<!-- MOBILE STICKY BAR -->
+<div class="mobile-bar" id="mobile-bar">
+  <div class="mb-price">From<b>$200 flat</b></div>
+  <a href="#book" class="btn-primary">Book a Session →</a>
+</div>
+
 <script>
-  // FAQ accordion
-  document.querySelectorAll('.faq-item').forEach(item => {
-    item.addEventListener('click', () => {
-      const wasOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-      if (!wasOpen) item.classList.add('open');
-    });
+  /* =========================================================
+     BOOKING SETTINGS — edit these to change where requests go.
+     Leave any blank ('') to hide that option.
+     ========================================================= */
+  const BOOKING = {
+    instagram: 'thewalterstarks',   // IG handle (no @). Requests open a DM to this account.
+    phone: '',                      // e.g. '9045550123'  -> adds a "Text it" button
+    email: '',                      // e.g. 'book@pullupstudio.com' -> adds an "Email it" button
+    calendly: ''                    // e.g. 'https://calendly.com/you/session' -> adds a "Pick a time" button
+  };
+
+  const PRICES = {
+    pkg: { session: { name: 'The Session', price: 200 }, drop: { name: 'The Drop', price: 375 } },
+    addon: { clip: { name: 'Extra social clip', price: 25 }, bts: { name: 'BTS TikTok', price: 25 }, mix: { name: 'Extra mix & master', price: 75 } },
+    freeMiles: 20,
+    perMile: 1
+  };
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // ----- Nav: scrolled state + mobile menu -----
+  const nav = document.getElementById('nav');
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileBar = document.getElementById('mobile-bar');
+  const bookSec = document.getElementById('book');
+
+  function onScroll() {
+    const y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 40);
+    const bookTop = bookSec.getBoundingClientRect().top;
+    mobileBar.classList.toggle('show', y > window.innerHeight * 0.7 && bookTop > window.innerHeight * 0.5);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  function setMenu(open) {
+    nav.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('menu-open')));
+  document.querySelectorAll('#nav-links a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  // ----- FAQ: only one open at a time -----
+  const faqs = document.querySelectorAll('.faq-item');
+  faqs.forEach(d => d.addEventListener('toggle', () => {
+    if (d.open) faqs.forEach(o => { if (o !== d) o.open = false; });
+  }));
+
+  // ----- Fade-in on scroll -----
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+
+  // ----- Booking form -----
+  const form = document.getElementById('book-form');
+  const sent = document.getElementById('sent');
+  const $ = id => document.getElementById(id);
+  const money = n => '$' + n.toLocaleString();
+
+  const dateIn = $('f-date');
+  const today = new Date();
+  today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  dateIn.min = today.toISOString().slice(0, 10);
+
+  // Pricing CTAs preselect the package
+  document.querySelectorAll('[data-pkg]').forEach(a => a.addEventListener('click', () => {
+    const r = form.querySelector(`input[name="pkg"][value="${a.dataset.pkg}"]`);
+    if (r) { r.checked = true; calc(); }
+  }));
+
+  function calc() {
+    const pkgKey = form.pkg.value;
+    const pkg = PRICES.pkg[pkgKey];
+    const addons = [...form.querySelectorAll('input[name="addon"]:checked')].map(c => PRICES.addon[c.value]);
+    const addonTotal = addons.reduce((s, a) => s + a.price, 0);
+    const milesRaw = $('f-miles').value.trim();
+    const miles = Math.max(0, parseInt(milesRaw, 10) || 0);
+    const travel = Math.max(0, miles - PRICES.freeMiles) * PRICES.perMile;
+    const total = pkg.price + addonTotal + travel;
+
+    $('e-pkg').textContent = pkg.name;
+    $('e-pkg-p').textContent = money(pkg.price);
+    $('e-addons-row').hidden = addonTotal === 0;
+    $('e-addons').textContent = '+' + money(addonTotal);
+    $('e-travel').textContent = milesRaw === '' ? 'Free within 20 mi' : (travel ? '+' + money(travel) : 'Free');
+    $('e-total').textContent = money(total);
+    $('e-dep').textContent = money(Math.ceil(total / 2));
+    return { pkg, addons, miles: milesRaw === '' ? null : miles, travel, total };
+  }
+  form.addEventListener('input', calc);
+  form.addEventListener('change', calc);
+  calc();
+
+  function buildMessage(q) {
+    const f = form;
+    const d = f.date.value ? new Date(f.date.value + 'T12:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) : '';
+    const lines = [
+      'PULL UP STUDIO — BOOKING REQUEST',
+      '',
+      'Name: ' + f.name.value.trim(),
+      'Contact: ' + f.contact.value.trim(),
+      'Package: ' + q.pkg.name + ' (' + money(q.pkg.price) + ')',
+      'Add-ons: ' + (q.addons.length ? q.addons.map(a => a.name + ' +' + money(a.price)).join(', ') : 'None'),
+      'Date: ' + d + ' · ' + f.time.value,
+      'Location: ' + f.area.value.trim() + (q.miles !== null ? ' (~' + q.miles + ' mi)' : ''),
+    ];
+    if (f.what.value.trim()) lines.push('Making: ' + f.what.value.trim());
+    lines.push('', 'Estimated total: ' + money(q.total) + ' · Deposit: ' + money(Math.ceil(q.total / 2)));
+    return lines.join('\n');
+  }
+
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+      ta.remove(); return ok;
+    }
+  }
+
+  function sendButton(label, primary, onClick, href) {
+    const el = document.createElement(href ? 'a' : 'button');
+    el.className = primary ? 'btn-primary' : 'btn-ghost';
+    el.innerHTML = label;
+    if (href) { el.href = href; if (/^https?:/.test(href)) { el.target = '_blank'; el.rel = 'noopener'; } }
+    else el.type = 'button';
+    if (onClick) el.addEventListener('click', onClick);
+    return el;
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const required = [...form.querySelectorAll('[required]')];
+    const bad = required.filter(i => !i.value.trim());
+    $('form-error').classList.toggle('show', bad.length > 0);
+    if (bad.length) { bad[0].focus(); return; }
+
+    const q = calc();
+    const msg = buildMessage(q);
+    $('sent-msg').textContent = msg;
+
+    const wrap = $('send-btns');
+    wrap.innerHTML = '';
+    const note = $('copied');
+    note.textContent = '';
+    let first = true;
+
+    if (BOOKING.phone) {
+      const sep = /iPhone|iPad|Mac/.test(navigator.userAgent) ? '&' : '?';
+      wrap.appendChild(sendButton('Text it to us →', first, null, 'sms:' + BOOKING.phone + sep + 'body=' + encodeURIComponent(msg)));
+      first = false;
+    }
+    if (BOOKING.instagram) {
+      wrap.appendChild(sendButton('Copy &amp; DM on Instagram →', first, async () => {
+        const ok = await copy(msg);
+        note.textContent = ok ? 'Copied. Paste it into the DM.' : 'Copy the message above, then paste it in the DM.';
+      }, 'https://ig.me/m/' + BOOKING.instagram));
+      first = false;
+    }
+    if (BOOKING.email) {
+      wrap.appendChild(sendButton('Email it →', first, null, 'mailto:' + BOOKING.email + '?subject=' + encodeURIComponent('Booking request — ' + form.name.value.trim()) + '&body=' + encodeURIComponent(msg)));
+      first = false;
+    }
+    if (BOOKING.calendly) {
+      wrap.appendChild(sendButton('Pick a time on Calendly →', first, null, BOOKING.calendly));
+      first = false;
+    }
+    wrap.appendChild(sendButton('Copy message', false, async () => {
+      const ok = await copy(msg);
+      note.textContent = ok ? 'Copied to clipboard.' : 'Select the message above to copy it.';
+    }));
+
+    form.style.display = 'none';
+    sent.classList.add('show');
+    sent.focus();
+    $('form-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  // Fade-in on scroll
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) entry.target.classList.add('visible');
-    });
-  }, { threshold: 0.15 });
-
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  $('edit-btn').addEventListener('click', () => {
+    sent.classList.remove('show');
+    form.style.display = '';
+    form.name.focus();
+  });
 </script>
 
 </body>
